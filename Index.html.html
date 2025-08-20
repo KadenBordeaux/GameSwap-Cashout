@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>GameSwap Cashout</title>
+    <link href="https://fonts.googleapis.com/css?family=Orbitron:700|Roboto:400,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #181a1b;
+            --accent: #00ff99;
+            --text: #fff;
+            --card: #23272a;
+            --border: #333;
+            --danger: #ff3860;
+            --radius: 10px;
+            --shadow: 0 2px 16px rgba(0,0,0,0.6);
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Roboto', 'Orbitron', Arial, sans-serif;
+            min-height: 100vh;
+        }
+        a { color: var(--accent); text-decoration: none; }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #101213;
+            padding: 1rem 2rem;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: var(--accent);
+            letter-spacing: 2px;
+            font-weight: 700;
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        .nav-link {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text);
+            transition: color 0.2s;
+            position: relative;
+        }
+        .nav-link:hover { color: var(--accent); }
+        .cart-icon {
+            font-size: 1.3rem;
+            position: relative;
+            cursor: pointer;
+        }
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -12px;
+            background: var(--accent);
+            color: #181a1b;
+            border-radius: 50%;
+            font-size: 0.8rem;
+            padding: 2px 6px;
+            font-weight: bold;
+        }
+        main {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 1rem;
+        }
+        .centered {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 60vh;
+            text-align: center;
+        }
+        .tagline {
+            font-size: 2rem;
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+            text-shadow: 0 0 8px #00ff9955;
+        }
+        .btn {
+            background: var(--accent);
+            color: #181a1b;
+            border: none;
+            border-radius: var(--radius);
+            padding: 0.8rem 2rem;
+            font-size: 1.1rem;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 2px 8px #00ff9933;
+            transition: background 0.2s, color 0.2s;
+            margin: 0.5rem 0;
+        }
+        .btn:hover { background: #00cc77; }
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .item-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 1px solid var(--border);
+            transition: transform 0.15s;
+        }
+        .item-card:hover { transform: translateY(-4px) scale(1.03); }
+        .item-img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            background: #222;
+            border: 1px solid #222;
+        }
+        .item-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+        .item-price {
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+        .hidden {
+            display: none !important;
+        }
+        .master-key-section {
+            margin-top: 2rem;
+            text-align: center;
+        }
+        .master-key-input {
+            background: #23272a;
+            border: 1px solid var(--accent);
+            color: var(--text);
+            border-radius: var(--radius);
+            padding: 0.5rem 1rem;
+            font-size: 1rem;
+            outline: none;
+            margin-right: 0.5rem;
+            width: 180px;
+        }
+        .master-key-btn {
+            background: var(--accent);
+            color: #181a1b;
+            border: none;
+            border-radius: var(--radius);
+            padding: 0.5rem 1.2rem;
+            font-size: 1rem;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .master-key-btn:hover { background: #00cc77; }
+        .master-key-message {
+            margin-top: 1rem;
+            color: var(--accent);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            text-shadow: 0 0 8px #00ff9955;
+        }
+        .product-detail {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            max-width: 400px;
+            margin: 2rem auto;
+            border: 1px solid var(--border);
+        }
+        .product-img {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            background: #222;
+            border: 1px solid #222;
+        }
+        .product-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+        .product-details {
+            color: #ccc;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+        .cart-table th, .cart-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        .cart-table th {
+            background: #222;
+            color: var(--accent);
+            font-family: 'Orbitron', sans-serif;
+        }
+        .cart-table td:last-child, .cart-table th:last-child {
+            text-align: right;
+        }
+        .cart-remove-btn {
+            background: var(--danger);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 0.3rem 0.8rem;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-family: 'Roboto', sans-serif;
+            transition: background 0.2s;
+        }
+        .cart-remove-btn:hover { background: #ff1744; }
+        .cart-qty-input {
+            width: 50px;
+            background: #23272a;
+            color: var(--text);
+            border: 1px solid var(--accent);
+            border-radius: 6px;
+            padding: 0.2rem 0.5rem;
+            font-size: 1rem;
+            text-align: center;
+        }
+        .cart-summary {
+            text-align: right;
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin-bottom: 2rem;
+        }
+        .checkout-form {
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            max-width: 400px;
+            margin: 2rem auto;
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+        .form-label {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--accent);
+            margin-bottom: 0.3rem;
+            font-size: 1rem;
+        }
+        .form-input {
+            background: #23272a;
+            border: 1px solid var(--accent);
+            color: var(--text);
+            border-radius: var(--radius);
+            padding: 0.7rem 1rem;
+            font-size: 1rem;
+            outline: none;
+            width: 100%;
+        }
+        .form-error {
+            color: var(--danger);
+            font-size: 0.95rem;
+            margin-top: -0.8rem;
+            margin-bottom: 0.8rem;
+        }
+        .cashapp-section {
+            background: #23272a;
+            border-radius: var(--radius);
+            padding: 1.2rem;
+            margin-top: 2rem;
+            text-align: center;
+            border: 1px solid var(--accent);
+            box-shadow: 0 2px 8px #00ff9933;
+        }
+        .cashapp-btn {
+            background: var(--accent);
+            color: #181a1b;
+            border: none;
+            border-radius: var(--radius);
+            padding: 0.7rem 2rem;
+            font-size: 1.1rem;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: background 0.2s;
+        }
+        .cashapp-btn:hover { background: #00cc77; }
+        .order-list {
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            margin: 2rem auto;
+            max-width: 700px;
+            border: 1px solid var(--border);
+        }
+        .order-category {
+            margin-bottom: 2rem;
+        }
+        .order-category-title {
+            color: var(--accent);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        .order-item {
+            background: #23272a;
+            border-radius: 6px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid #333;
+        }
+        .order-edit-btn {
+            background: var(--accent);
+            color: #181a1b;
+            border: none;
+            border-radius: 6px;
+            padding: 0.3rem 1rem;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-family: 'Roboto', sans-serif;
+            margin-left: 1rem;
+            transition: background 0.2s;
+        }
+        .order-edit-btn:hover { background: #00cc77; }
+        .edit-field {
+            background: #23272a;
+            border: 1px solid var(--accent);
+            color: var(--text);
+            border-radius: 6px;
+            padding: 0.2rem 0.5rem;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            width: 90%;
+        }
+        @media (max-width: 600px) {
+            .navbar { flex-direction: column; gap: 1rem; padding: 1rem; }
+            main { padding: 0.5rem; }
+            .shop-grid { grid-template-columns: 1fr; }
+            .product-detail, .checkout-form, .order-list { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">GameSwap Cashout</div>
+        <div class="nav-links">
+            <a href="#" class="nav-link" data-page="home">Home</a>
+            <a href="#" class="nav-link" data-page="shop">Shop</a>
+            <span class="nav-link cart-icon" data-page="cart">
+                🛒<span class="cart-count" id="cartCount">0</span>
+            </span>
+        </div>
+    </nav>
+    <main id="mainContent"></main>
+
+    <script>
+        // Mock database
+        let items = [
+            {
+                id: 1,
+                name: "Netherite Sword",
+                price: 15.00,
+                img: "https://static.wikia.nocookie.net/minecraft_gamepedia/images/1/1c/Netherite_Sword_JE2_BE2.png",
+                rarity: "Legendary",
+                stats: "Attack Damage: 8, Durability: 2031"
+            },
+            {
+                id: 2,
+                name: "Enchanted Golden Apple",
+                price: 10.00,
+                img: "https://static.wikia.nocookie.net/minecraft_gamepedia/images/7/7e/Enchanted_Golden_Apple_JE2_BE2.png",
+                rarity: "Epic",
+                stats: "Restores: 4 Hunger, Effects: Absorption IV, Regeneration II"
+            },
+            {
+                id: 3,
+                name: "Elytra",
+                price: 25.00,
+                img: "https://static.wikia.nocookie.net/minecraft_gamepedia/images/3/3d/Elytra_JE2_BE2.png",
+                rarity: "Mythic",
+                stats: "Durability: 432, Allows flight"
+            },
+            {
+                id: 4,
+                name: "Totem of Undying",
+                price: 12.00,
+                img: "https://static.wikia.nocookie.net/minecraft_gamepedia/images/7/7e/Totem_of_Undying_JE2_BE2.png",
+                rarity: "Rare",
+                stats: "Prevents death once"
+            }
+        ];
+
+        // Orders storage (simulate DB)
+        let orders = JSON.parse(localStorage.getItem('gsc_orders') || '[]');
+
+        // Cart storage
+        let cart = JSON.parse(localStorage.getItem('gsc_cart') || '[]');
+
+        // Master key state
+        let masterKeyGranted = false;
+
+        // Utility functions
+        function saveCart() {
+            localStorage.setItem('gsc_cart', JSON.stringify(cart));
+            updateCartCount();
+        }
+        function updateCartCount() {
+            document.getElementById('cartCount').textContent = cart.reduce((a, b) => a + b.qty, 0);
+        }
+        function saveOrders() {
+            localStorage.setItem('gsc_orders', JSON.stringify(orders));
+        }
+        function getItemById(id) {
+            return items.find(i => i.id === id);
+        }
+
+        // Navigation
+        function showPage(page, data) {
+            window.scrollTo(0,0);
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.toggle('active', link.dataset.page === page);
+            });
+            if (page === 'home') renderHome();
+            else if (page === 'shop') renderShop();
+            else if (page === 'product') renderProductDetail(data);
+            else if (page === 'cart') renderCart();
+            else if (page === 'checkout') renderCheckout();
+            else if (page === 'orders' && masterKeyGranted) renderOrders();
+        }
+
+        // Home Page
+        function renderHome() {
+            document.getElementById('mainContent').innerHTML = `
+                <div class="centered">
+                    <div class="tagline">Turn your Minecraft loot into real-world cash!</div>
+                    <button class="btn" onclick="showPage('shop')">Start Trading</button>
+                </div>
+            `;
+        }
+
+        // Shop Page
+        function renderShop() {
+            let html = `<div class="shop-grid">`;
+            for (let item of items) {
+                html += `
+                    <div class="item-card">
+                        <img src="${item.img}" alt="${item.name}" class="item-img">
+                        <div class="item-name">${item.name}</div>
+                        <div class="item-price">$${item.price.toFixed(2)}</div>
+                        <button class="btn" onclick="addToCart(${item.id})">Add to Cart</button>
+                        <button class="btn" style="background:#222;color:var(--accent);margin-top:0.5rem" onclick="showPage('product',${item.id})">View Details</button>
+                    </div>
+                `;
+            }
+            html += `</div>
+                <div class="master-key-section">
+                    <form id="masterKeyForm" autocomplete="off" style="display:inline-block;">
+                        <input type="password" class="master-key-input" id="masterKeyInput" placeholder="Master Key" maxlength="12" />
+                        <button type="submit" class="master-key-btn">Unlock</button>
+                    </form>
+                    <div class="master-key-message" id="masterKeyMsg"></div>
+                </div>
+            `;
+            document.getElementById('mainContent').innerHTML = html;
+            document.getElementById('masterKeyForm').onsubmit = function(e) {
+                e.preventDefault();
+                let val = document.getElementById('masterKeyInput').value.trim();
+                if (val === '187350') {
+                    masterKeyGranted = true;
+                    document.getElementById('masterKeyMsg').textContent = "Access Granted! Orders page unlocked.";
+                    setTimeout(() => showPage('orders'), 1000);
+                } else {
+                    document.getElementById('masterKeyMsg').textContent = "Incorrect key.";
+                    setTimeout(() => document.getElementById('masterKeyMsg').textContent = '', 1500);
+                }
+                document.getElementById('masterKeyInput').value = '';
+            };
+        }
+
+        // Product Detail Page
+        function renderProductDetail(id) {
+            let item = getItemById(id);
+            if (!item) return renderShop();
+            document.getElementById('mainContent').innerHTML = `
+                <div class="product-detail">
+                    <img src="${item.img}" alt="${item.name}" class="product-img" id="productImg">
+                    <div class="product-name" id="productName">${item.name}</div>
+                    <div class="product-details" id="productDetails">
+                        <strong>Rarity:</strong> <span id="productRarity">${item.rarity}</span><br>
+                        <strong>Stats:</strong> <span id="productStats">${item.stats}</span><br>
+                        <strong>Price:</strong> $<span id="productPrice">${item.price.toFixed(2)}</span>
+                    </div>
+                    <button class="btn" onclick="addToCart(${item.id})">Add to Cart</button>
+                    <button class="btn" style="background:#222;color:var(--accent);margin-top:0.5rem" onclick="buyNow(${item.id})">Buy Now</button>
+                    ${masterKeyGranted ? `
+                        <button class="order-edit-btn" onclick="editProduct(${item.id})">Edit Item</button>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        // Cart Page
+        function renderCart() {
+            if (!cart.length) {
+                document.getElementById('mainContent').innerHTML = `
+                    <div class="centered">
+                        <div class="tagline" style="font-size:1.3rem;">Your cart is empty.</div>
+                        <button class="btn" onclick="showPage('shop')">Go to Shop</button>
+                    </div>
+                `;
+                return;
+            }
+            let html = `<table class="cart-table">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Qty</th>
+                        <th>Price</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>`;
+            let total = 0;
+            for (let c of cart) {
+                let item = getItemById(c.id);
+                if (!item) continue;
+                let subtotal = item.price * c.qty;
+                total += subtotal;
+                html += `
+                    <tr>
+                        <td>${item.name}</td>
+                        <td>
+                            <input type="number" min="1" max="99" class="cart-qty-input" value="${c.qty}" onchange="updateCartQty(${c.id},this.value)">
+                        </td>
+                        <td>$${subtotal.toFixed(2)}</td>
+                        <td>
+                            <button class="cart-remove-btn" onclick="removeFromCart(${c.id})">Remove</button>
+                        </td>
+                    </tr>
+                `;
+            }
+            html += `</tbody></table>
+                <div class="cart-summary">Total: $${total.toFixed(2)}</div>
+                <button class="btn" onclick="showPage('checkout')">Checkout</button>
+            `;
+            document.getElementById('mainContent').innerHTML = html;
+        }
+
+        // Checkout Page
+        function renderCheckout() {
+            if (!cart.length) return renderCart();
+            let total = cart.reduce((sum, c) => {
+                let item = getItemById(c.id);
+                return sum + (item ? item.price * c.qty : 0);
+            }, 0);
+            document.getElementById('mainContent').innerHTML = `
+                <form class="checkout-form" id="checkoutForm" autocomplete="off">
+                    <div>
+                        <label class="form-label">Username</label>
+                        <input type="text" class="form-input" id="checkoutUsername" required>
+                        <div class="form-error" id="errUsername"></div>
+                    </div>
+                    <div>
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-input" id="checkoutEmail" required>
+                        <div class="form-error" id="errEmail"></div>
+                    </div>
+                    <div>
+                        <label class="form-label">Minecraft Account ID</label>
+                        <input type="text" class="form-input" id="checkoutMcId" required>
+                        <div class="form-error" id="errMcId"></div>
+                    </div>
+                    <div class="cart-summary">Total: $${total.toFixed(2)}</div>
+                    <button class="btn" type="submit">Submit Order</button>
+                </form>
+                <div class="cashapp-section">
+                    <div style="font-size:1.1rem;margin-bottom:0.7rem;">
+                        <strong>Pay with Cash App</strong>
+                    </div>
+                    <div>
+                        Send <span style="color:var(--accent);font-weight:bold;">$${total.toFixed(2)}</span> to <span style="color:var(--accent);font-weight:bold;">$GameSwapCashout</span> on Cash App.<br>
+                        Include your Minecraft Account ID in the note.
+                    </div>
+                    <a href="https://cash.app/$GameSwapCashout" target="_blank">
+                        <button class="cashapp-btn">Open Cash App</button>
+                    </a>
+                </div>
+            `;
+            document.getElementById('checkoutForm').onsubmit = function(e) {
+                e.preventDefault();
+                let username = document.getElementById('checkoutUsername').value.trim();
+                let email = document.getElementById('checkoutEmail').value.trim();
+                let mcid = document.getElementById('checkoutMcId').value.trim();
+                let valid = true;
+                document.getElementById('errUsername').textContent = '';
+                document.getElementById('errEmail').textContent = '';
+                document.getElementById('errMcId').textContent = '';
+                if (!username) {
+                    document.getElementById('errUsername').textContent = 'Username required';
+                    valid = false;
+                }
+                if (!email || !/^[^@]+@[^@]+\.[^@]+$/.test(email)) {
+                    document.getElementById('errEmail').textContent = 'Valid email required';
+                    valid = false;
+                }
+                if (!mcid) {
+                    document.getElementById('errMcId').textContent = 'Minecraft Account ID required';
+                    valid = false;
+                }
+                if (!valid) return;
+                // Save order
+                let order = {
+                    id: Date.now(),
+                    username,
+                    email,
+                    mcid,
+                    items: cart.map(c => ({...c})),
+                    total,
+                    date: new Date().toLocaleString()
+                };
+                orders.push(order);
+                saveOrders();
+                cart = [];
+                saveCart();
+                document.getElementById('mainContent').innerHTML = `
+                    <div class="centered">
+                        <div class="tagline" style="font-size:1.3rem;">Order Submitted!</div>
+                        <div style="color:#ccc;margin-bottom:1.5rem;">Please complete your payment via Cash App to finalize your order.</div>
+                        <button class="btn" onclick="showPage('shop')">Back to Shop</button>
+                    </div>
+                `;
+            };
+        }
+
+        // Orders Page (Master Key)
+        function renderOrders() {
+            // Categorize orders by username
+            let cats = {};
+            for (let o of orders) {
+                if (!cats[o.username]) cats[o.username] = [];
+                cats[o.username].push(o);
+            }
+            let html = `<div class="order-list"><h2 style="color:var(--accent);font-family:'Orbitron',sans-serif;">All Orders</h2>`;
+            for (let user in cats) {
+                html += `<div class="order-category">
+                    <div class="order-category-title">${user}</div>`;
+                for (let o of cats[user]) {
+                    html += `
+                        <div class="order-item" id="order-${o.id}">
+                            <div><strong>Email:</strong> <span class="order-email">${o.email}</span></div>
+                            <div><strong>Minecraft ID:</strong> <span class="order-mcid">${o.mcid}</span></div>
+                            <div><strong>Date:</strong> ${o.date}</div>
+                            <div><strong>Items:</strong>
+                                <ul style="margin:0 0 0 1.2rem;padding:0;">${
+                                    o.items.map(i => {
+                                        let item = getItemById(i.id);
+                                        return `<li>
+                                            <span class="order-item-name">${item ? item.name : 'Unknown'}</span>
+                                            x <span class="order-item-qty">${i.qty}</span>
+                                            <span class="order-item-price" style="color:var(--accent);">$${item ? item.price.toFixed(2) : '0.00'}</span>
+                                        </li>`;
+                                    }).join('')
+                                }</ul>
+                            </div>
+                            <div><strong>Total:</strong> <span class="order-total" style="color:var(--accent);">$${o.total.toFixed(2)}</span></div>
+                            <button class="order-edit-btn" onclick="editOrder(${o.id})">Edit Order</button>
+                        </div>
+                    `;
+                }
+                html += `</div>`;
+            }
+            html += `</div>`;
+            document.getElementById('mainContent').innerHTML = html;
+        }
+
+        // Cart logic
+        function addToCart(id) {
+            let idx = cart.findIndex(c => c.id === id);
+            if (idx >= 0) cart[idx].qty++;
+            else cart.push({id, qty: 1});
+            saveCart();
+            updateCartCount();
+        }
+        function removeFromCart(id) {
+            cart = cart.filter(c => c.id !== id);
+            saveCart();
+            renderCart();
+        }
+        function updateCartQty(id, qty) {
+            qty = Math.max(1, Math.min(99, parseInt(qty) || 1));
+            let idx = cart.findIndex(c => c.id === id);
+            if (idx >= 0) cart[idx].qty = qty;
+            saveCart();
+            renderCart();
+        }
+        function buyNow(id) {
+            cart = [{id, qty: 1}];
+            saveCart();
+            showPage('checkout');
+        }
+
+        // Master Key: Edit Orders
+        window.editOrder = function(orderId) {
+            let o = orders.find(x => x.id === orderId);
+            if (!o) return;
+            let orderDiv = document.getElementById('order-' + orderId);
+            orderDiv.innerHTML = `
+                <div>
+                    <strong>Email:</strong>
+                    <input class="edit-field" value="${o.email}" id="editEmail${orderId}">
+                </div>
+                <div>
+                    <strong>Minecraft ID:</strong>
+                    <input class="edit-field" value="${o.mcid}" id="editMcid${orderId}">
+                </div>
+                <div>
+                    <strong>Date:</strong> ${o.date}
+                </div>
+                <div>
+                    <strong>Items:</strong>
+                    <ul style="margin:0 0 0 1.2rem;padding:0;">
+                        ${o.items.map((i, idx) => {
+                            let item = getItemById(i.id);
+                            return `<li>
+                                <input class="edit-field" value="${item ? item.name : ''}" id="editItemName${orderId}_${idx}" style="width:120px;">
+                                x <input class="edit-field" type="number" min="1" max="99" value="${i.qty}" id="editItemQty${orderId}_${idx}" style="width:50px;">
+                                $<input class="edit-field" type="number" min="0" step="0.01" value="${item ? item.price : 0}" id="editItemPrice${orderId}_${idx}" style="width:70px;">
+                            </li>`;
+                        }).join('')}
+                    </ul>
+                </div>
+                <div>
+                    <strong>Total:</strong>
+                    $<input class="edit-field" type="number" min="0" step="0.01" value="${o.total}" id="editTotal${orderId}" style="width:90px;">
+                </div>
+                <button class="order-edit-btn" onclick="saveOrderEdit(${orderId})">Save</button>
+                <button class="order-edit-btn" style="background:var(--danger);color:#fff;" onclick="renderOrders()">Cancel</button>
+            `;
+        };
+        window.saveOrderEdit = function(orderId) {
+            let o = orders.find(x => x.id === orderId);
+            if (!o) return;
+            o.email = document.getElementById('editEmail'+orderId).value;
+            o.mcid = document.getElementById('editMcid'+orderId).value;
+            let total = 0;
+            for (let idx = 0; idx < o.items.length; idx++) {
+                let name = document.getElementById(`editItemName${orderId}_${idx}`).value;
+                let qty = parseInt(document.getElementById(`editItemQty${orderId}_${idx}`).value) || 1;
+                let price = parseFloat(document.getElementById(`editItemPrice${orderId}_${idx}`).value) || 0;
+                o.items[idx].qty = qty;
+                let item = getItemById(o.items[idx].id);
+                if (item) {
+                    item.name = name;
+                    item.price = price;
+                }
+                total += price * qty;
+            }
+            o.total = parseFloat(document.getElementById('editTotal'+orderId).value) || total;
+            saveOrders();
+            renderOrders();
+        };
+
+        // Master Key: Edit Products
+        window.editProduct = function(id) {
+            let item = getItemById(id);
+            if (!item) return;
+            document.getElementById('mainContent').innerHTML = `
+                <div class="product-detail">
+                    <input class="edit-field" id="editProdImg" value="${item.img}" style="width:100%;">
+                    <input class="edit-field" id="editProdName" value="${item.name}" style="width:100%;font-size:1.2rem;">
+                    <input class="edit-field" id="editProdRarity" value="${item.rarity}" style="width:100%;">
+                    <input class="edit-field" id="editProdStats" value="${item.stats}" style="width:100%;">
+                    <input class="edit-field" id="editProdPrice" type="number" min="0" step="0.01" value="${item.price}" style="width:100%;">
+                    <button class="order-edit-btn" onclick="saveProductEdit(${id})">Save</button>
+                    <button class="order-edit-btn" style="background:var(--danger);color:#fff;" onclick="renderProductDetail(${id})">Cancel</button>
+                </div>
+            `;
+        };
+        window.saveProductEdit = function(id) {
+            let item = getItemById(id);
+            if (!item) return;
+            item.img = document.getElementById('editProdImg').value;
+            item.name = document.getElementById('editProdName').value;
+            item.rarity = document.getElementById('editProdRarity').value;
+            item.stats = document.getElementById('editProdStats').value;
+            item.price = parseFloat(document.getElementById('editProdPrice').value) || 0;
+            renderProductDetail(id);
+        };
+
+        // Routing
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.onclick = function(e) {
+                e.preventDefault();
+                let page = this.dataset.page;
+                if (page === 'orders' && !masterKeyGranted) return;
+                showPage(page);
+            };
+        });
+
+        // Expose for inline onclick
+        window.showPage = showPage;
+        window.addToCart = addToCart;
+        window.removeFromCart = removeFromCart;
+        window.updateCartQty = updateCartQty;
+        window.buyNow = buyNow;
+
+        // Initial load
+        updateCartCount();
+        showPage('home');
+    </script>
+</body>
+</html>
